@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dil'e Özel | Mutlu Yıllar 2027</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background: linear-gradient(135deg, #310d1a, #803444, #310d1a);
+            color: #fff4df;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: auto;
+            padding: 60px 20px;
+        }
+
+        .year {
+            color: #e9c47d;
+            font-size: 45px;
+            letter-spacing: 10px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 7vw, 60px);
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 19px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .envelope {
+            font-size: 110px;
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        button {
+            background: #e9c47d;
+            color: #641c32;
+            border: none;
+            border-radius: 30px;
+            padding: 15px 25px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #fff4df;
+            transform: scale(1.05);
+        }
+
+        .letter {
+            display: none;
+            background: #fff4df;
+            color: #641c32;
+            border-radius: 15px;
+            padding: 30px 22px;
+            margin-top: 35px;
+            box-shadow: 0 10px 40px #0005;
+        }
+
+        .letter.show {
+            display: block;
+            animation: appear 1.5s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .letter h2 {
+            margin-bottom: 25px;
+            font-size: 30px;
+        }
+
+        .letter p {
+            font-size: 18px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .photos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin: 35px 0;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 10px 10px 25px;
+            width: 230px;
+            max-width: 90%;
+            box-shadow: 0 5px 15px #0003;
+            transform: rotate(-4deg);
+        }
+
+        .polaroid:nth-child(2) {
+            transform: rotate(4deg);
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .polaroid span {
+            display: block;
+            color: #641c32;
+            margin-top: 12px;
+        }
+
+        .signature {
+            font-style: italic;
+            font-size: 22px;
+            margin-top: 30px;
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -30px;
+            color: white;
+            pointer-events: none;
+            z-index: 1;
+            animation: snowfall linear infinite;
+        }
+
+        @keyframes snowfall {
+            from {
+                transform: translateY(-30px) rotate(0deg);
+            }
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        footer {
+            margin-top: 45px;
+            color: #e9c47d;
+            font-size: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 15px;
+            }
+
+            .year {
+                font-size: 35px;
+            }
+
+            .letter p {
+                font-size: 16px;
+            }
+
+            .envelope {
+                font-size: 90px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="music" loop preload="none">
+        <source src="tunetank-christmas-347469.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+
+        <div class="year">2027</div>
+
+        <h1>İyi ki varsın, Dilyacım! ♡</h1>
+
+        <p class="subtitle">
+            Bazı insanlar hayatımıza tesadüfen girer,
+            ama zamanla en güzel anılarımızın
+            bir parçası olurlar.
+            <br><br>
+            Bu küçük sürpriz sadece senin için...
+        </p>
+
+        <div class="envelope" onclick="openLetter()">
+            💌
+        </div>
+
+        <button onclick="openLetter()">
+            Mektubunu Aç ♡
+        </button>
+
+        <button id="musicButton" onclick="toggleMusic()">
+            ♫ Müziği Başlat
+        </button>
+
+        <div class="letter" id="letter">
+
+            <h2>Canım Arkadaşım,</h2>
+
+            <p>
+                2023 yılında başlayan tanışıklığımızın
+                böylesine güzel bir arkadaşlığa dönüşeceğini
+                hiç tahmin etmezdim.
+            </p>
+
+            <p>
+                Seninle geçirdiğimiz zamanlar,
+                birlikte güldüğümüz anlar,
+                yaptığımız sohbetler ve biriktirdiğimiz
+                hatıralar benim için çok değerli.
+            </p>
+
+            <p>
+                Belki her zaman duygularımı anlatamıyorum,
+                ama hayatımda olduğun için gerçekten
+                çok mutluyum.
+            </p>
+
+            <div class="photos">
+
+                <div class="polaroid">
+                    <img src="WhatsApp Image 2026-12-16 at 19.05.55.jpeg" alt="Birlikte çekildiğimiz fotoğraf">
+                    <span>En güzel anılarımız ♡</span>
+                </div>
+
+                <div class="polaroid">
+                    <img src="WhatsApp Image 2026-12-16 at 19.05.57.jpeg" alt="Arkadaşlık hatıramız">
+                    <span>Nice güzel yıllara...</span>
+                </div>
+
+            </div>
+
+            <p>
+                Yeni yıl sana sağlık, mutluluk,
+                huzur ve hayalini kurduğun
+                bütün güzellikleri getirsin.
+            </p>
+
+            <p>
+                Umarım 2027 yılında da birlikte
+                daha birçok güzel anı biriktirir,
+                bol bol güler ve hayallerimize
+                bir adım daha yaklaşırız.
+            </p>
+
+            <p>
+                Hayat bazen zor olabilir. Her şey istediğimiz gibi gitmeyebilir,
+                bazen yorulabilir, bazen de umudumuzu kaybedebiliriz.
+                Ama inanıyorum ki el ele verdiğimiz sürece bütün zorlukların
+                üstesinden gelebiliriz. Her zaman güçlü olmak zorunda değilsin.
+                Yorulduğunda yaslanabileceğin bir omzun, konuşmak istediğinde
+                seni dinleyecek bir arkadaşın olduğunu hiçbir zaman unutma.
+                Hayatın bütün fırtınalarını durduramayabilirim ama seninle
+                aynı şemsiyenin altında yürüyebilirim.
+                Güzel günlerinde de zor günlerinde de senin yanındayım.
+                İyi ki varsın, iyi ki yollarımız kesişmiş. ❤️
+            </p>
+
+            <h2>Mutlu Yıllar! 🎄</h2>
+
+            <p>
+                İyi ki tanışmışız.
+                <br>
+                İyi ki arkadaşım olmuşsun.
+                <br>
+                İyi ki varsın!
+                <br>
+                Seni Çok Seviyorum Canım Benim!
+            </p>
+
+            <div class="signature">
+                Sevgilerimle,
+                <br>
+                Dinara ♡
+            </div>
+
+        </div>
+
+        <footer>
+            2023 — ∞
+            <br><br>
+            Bizim hikâyemiz devam ediyor...
+        </footer>
+
+    </div>
+
+    <script>
+
+        const music = document.getElementById("music");
+        const musicButton = document.getElementById("musicButton");
+
+        music.volume = 0.4;
+
+        // Müziği başlatma
+        async function playMusic() {
+            try {
+                await music.play();
+                musicButton.textContent = "♫ Müziği Durdur";
+            } catch (error) {
+                musicButton.textContent = "♫ Müziği Başlat";
+                console.log("Müzik dosyasını kontrol edin.");
+            }
+        }
+
+        // Mektubu açma
+        function openLetter() {
+
+            const letter = document.getElementById("letter");
+
+            letter.classList.add("show");
+
+            if (music.paused) {
+                playMusic();
+            }
+
+            letter.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+
+        // Müzik açma ve kapatma
+        function toggleMusic() {
+
+            if (music.paused) {
+                playMusic();
+            } else {
+                music.pause();
+                musicButton.textContent = "♫ Müziği Başlat";
+            }
+        }
+
+        // Kar yağışı animasyonu
+        for (let i = 0; i < 65; i++) {
+
+            const snow = document.createElement("div");
+
+            snow.className = "snowflake";
+            snow.textContent = "❄";
+
+            snow.style.left = Math.random() * 100 + "vw";
+
+            snow.style.fontSize =
+                Math.random() * 15 + 8 + "px";
+
+            snow.style.opacity =
+                Math.random() * 0.7 + 0.3;
+
+            snow.style.animationDuration =
+                Math.random() * 8 + 5 + "s";
+
+            snow.style.animationDelay =
+                -Math.random() * 12 + "s";
+
+            document.body.appendChild(snow);
+        }
+
+    </script>
+
+</body>
+</html>
